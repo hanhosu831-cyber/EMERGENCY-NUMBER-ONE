@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emergency Number One</title>
+    <!-- Fonts and Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="view-login" class="view active">
+            <div class="glass-panel login-panel">
+                <div class="logo-container">
+                    <span class="material-symbols-rounded logo-icon">emergency</span>
+                    <h1>Emergency Number One</h1>
+                    <p>학교 위기 상황 대처법</p>
+                </div>
+                <form id="login-form">
+                    <div class="input-group">
+                        <span class="material-symbols-rounded">person</span>
+                        <input type="text" id="username" placeholder="Web Information Service ID" required>
+                    </div>
+                    <div class="input-group">
+                        <span class="material-symbols-rounded">lock</span>
+                        <input type="password" id="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Login</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Main Dashboard -->
+        <div id="view-dashboard" class="view">
+            <header class="app-header">
+                <div class="header-content">
+                    <div class="header-logo">
+                        <span class="material-symbols-rounded">emergency</span>
+                        <h2>Emergency One</h2>
+                    </div>
+                    <button class="icon-btn" id="logout-btn" title="Logout">
+                        <span class="material-symbols-rounded">logout</span>
+                    </button>
+                </div>
+            </header>
+
+            <main class="dashboard-content">
+                <div class="welcome-banner">
+                    <h3>Stay Safe on Campus</h3>
+                    <p>Choose a section below to get started.</p>
+                </div>
+
+                <div class="grid-container">
+                    <!-- Section 1: Map -->
+                    <div class="card nav-card" data-target="view-map">
+                        <div class="card-icon map-icon">
+                            <span class="material-symbols-rounded">map</span>
+                        </div>
+                        <h3>Campus Map</h3>
+                        <p>Find fire extinguishers and emergency stairs.</p>
+                    </div>
+
+                    <!-- Section 2: Quiz -->
+                    <div class="card nav-card" data-target="view-quiz">
+                        <div class="card-icon quiz-icon">
+                            <span class="material-symbols-rounded">quiz</span>
+                        </div>
+                        <h3>Practice Quiz</h3>
+                        <p>Test your knowledge on emergency situations.</p>
+                    </div>
+
+                    <!-- Section 3: Translator -->
+                    <div class="card nav-card" data-target="view-translator">
+                        <div class="card-icon translate-icon">
+                            <span class="material-symbols-rounded">translate</span>
+                        </div>
+                        <h3>Emergency Translator</h3>
+                        <p>Quickly translate urgent phrases into Korean.</p>
+                    </div>
+
+                    <!-- Section 4: Report -->
+                    <div class="card nav-card" data-target="view-report">
+                        <div class="card-icon report-icon">
+                            <span class="material-symbols-rounded">phone_in_talk</span>
+                        </div>
+                        <h3>Report Incident</h3>
+                        <p>Get guided help to report a scam or fire.</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Section 1: Map View -->
+        <div id="view-map" class="view sub-view">
+            <header class="app-header">
+                <div class="header-content">
+                    <button class="icon-btn back-btn" data-target="view-dashboard">
+                        <span class="material-symbols-rounded">arrow_back</span>
+                    </button>
+                    <h2>Campus Map</h2>
+                    <div style="width: 40px;"></div> <!-- Spacer -->
+                </div>
+            </header>
+            <main class="content-padding">
+                <div class="map-container glass-panel">
+                    <div class="map-placeholder">
+                        <div class="building-mock" style="top: 20%; left: 10%; width: 30%; height: 20%;">
+                            <span>Engineering Bldg</span>
+                            <div class="poi ext" style="top: -10px; right: -10px;" title="Fire Extinguisher"><span class="material-symbols-rounded">fire_extinguisher</span></div>
+                        </div>
+                        <div class="building-mock" style="top: 15%; right: 15%; width: 40%; height: 30%;">
+                            <span>Education Bldg (사범관)</span>
+                            <div class="poi ext" style="bottom: 10px; left: 10px;" title="Fire Extinguisher"><span class="material-symbols-rounded">fire_extinguisher</span></div>
+                            <div class="poi stairs" style="top: 10px; right: 10px;" title="Emergency Stairs"><span class="material-symbols-rounded">stairs</span></div>
+                        </div>
+                        <div class="building-mock" style="bottom: 20%; left: 30%; width: 40%; height: 25%;">
+                            <span>Library</span>
+                            <div class="poi ext" style="top: 50%; left: 50%; transform: translate(-50%, -50%);" title="Fire Extinguisher"><span class="material-symbols-rounded">fire_extinguisher</span></div>
+                        </div>
+                    </div>
+                    <div class="map-legend">
+                        <div class="legend-item"><div class="poi ext"><span class="material-symbols-rounded">fire_extinguisher</span></div> Fire Extinguisher</div>
+                        <div class="legend-item"><div class="poi stairs"><span class="material-symbols-rounded">stairs</span></div> Emergency Stairs</div>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Section 2: Quiz View -->
+        <div id="view-quiz" class="view sub-view">
+            <header class="app-header">
+                <div class="header-content">
+                    <button class="icon-btn back-btn" data-target="view-dashboard">
+                        <span class="material-symbols-rounded">arrow_back</span>
+                    </button>
+                    <h2>Practice Quiz</h2>
+                    <div style="width: 40px;"></div>
+                </div>
+            </header>
+            <main class="content-padding">
+                <div id="quiz-selection" class="glass-panel">
+                    <h3>Select a Topic</h3>
+                    <div class="topic-list">
+                        <button class="topic-btn" data-topic="fire">Fire Emergency</button>
+                        <button class="topic-btn" data-topic="phishing">Voice Phishing</button>
+                        <button class="topic-btn" data-topic="earthquake">Earthquake</button>
+                    </div>
+                </div>
+                
+                <div id="quiz-active" class="glass-panel hidden">
+                    <div class="quiz-header">
+                        <h3 id="quiz-title">Topic</h3>
+                        <span class="score-badge" id="quiz-score">Score: 0</span>
+                    </div>
+                    <div class="question-container">
+                        <p id="quiz-question" class="question-text">Question goes here?</p>
+                        <div class="ox-buttons">
+                            <button class="ox-btn btn-o" data-answer="O">O</button>
+                            <button class="ox-btn btn-x" data-answer="X">X</button>
+                        </div>
+                    </div>
+                    <div id="quiz-feedback" class="feedback-text"></div>
+                    <button id="next-question-btn" class="btn btn-primary hidden" style="margin-top: 15px;">Next Question</button>
+                </div>
+
+                <div id="quiz-result" class="glass-panel hidden" style="text-align: center;">
+                    <h3>Quiz Complete!</h3>
+                    <div class="final-score" id="final-score">3 / 3</div>
+                    <p>Great job practicing your emergency response.</p>
+                    <button id="retry-quiz-btn" class="btn btn-secondary" style="margin-top: 20px;">Try Another Topic</button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Section 3: Translator View -->
+        <div id="view-translator" class="view sub-view">
+            <header class="app-header">
+                <div class="header-content">
+                    <button class="icon-btn back-btn" data-target="view-dashboard">
+                        <span class="material-symbols-rounded">arrow_back</span>
+                    </button>
+                    <h2>Emergency Translator</h2>
+                    <div style="width: 40px;"></div>
+                </div>
+            </header>
+            <main class="content-padding">
+                <div class="glass-panel">
+                    <p class="instruction-text">Select what you want to say in an emergency, and we will translate it into Korean.</p>
+                    
+                    <div class="quick-phrases">
+                        <button class="phrase-btn" data-kor="불이야! 도와주세요!">There is a fire! Help!</button>
+                        <button class="phrase-btn" data-kor="사기를 당한 것 같아요.">I think I've been scammed.</button>
+                        <button class="phrase-btn" data-kor="구급차를 불러주세요.">Please call an ambulance.</button>
+                        <button class="phrase-btn" data-kor="경찰을 불러주세요.">Please call the police.</button>
+                        <button class="phrase-btn" data-kor="여기가 어디인지 모르겠어요.">I don't know where I am.</button>
+                        <button class="phrase-btn" data-kor="다쳤어요.">I am injured.</button>
+                    </div>
+
+                    <div class="translation-result hidden" id="translation-result">
+                        <div class="korean-text" id="korean-output">불이야! 도와주세요!</div>
+                        <button class="icon-btn" id="play-audio-btn" title="Speak out loud">
+                            <span class="material-symbols-rounded">volume_up</span>
+                        </button>
+                    </div>
+                </div>
+            </main>
+        </div>
+
+        <!-- Section 4: Report View -->
+        <div id="view-report" class="view sub-view">
+            <header class="app-header">
+                <div class="header-content">
+                    <button class="icon-btn back-btn" data-target="view-dashboard">
+                        <span class="material-symbols-rounded">arrow_back</span>
+                    </button>
+                    <h2>Report Incident</h2>
+                    <div style="width: 40px;"></div>
+                </div>
+            </header>
+            <main class="content-padding">
+                <div class="glass-panel alert-panel">
+                    <span class="material-symbols-rounded alert-icon">warning</span>
+                    <div>
+                        <h3>Use with Caution</h3>
+                        <p>This section provides direct information to report real emergencies to Korean authorities.</p>
+                    </div>
+                </div>
+
+                <div class="report-options grid-container" style="margin-top: 20px;">
+                    <div class="card report-card" data-number="112">
+                        <div class="card-icon" style="background: rgba(33, 150, 243, 0.2); color: #2196f3;">
+                            <span class="material-symbols-rounded">local_police</span>
+                        </div>
+                        <h3>Police (112)</h3>
+                        <p>Crime, Scam, Voice Phishing</p>
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 10px;">Guide to Report</button>
+                    </div>
+
+                    <div class="card report-card" data-number="119">
+                        <div class="card-icon" style="background: rgba(244, 67, 54, 0.2); color: #f44336;">
+                            <span class="material-symbols-rounded">fire_truck</span>
+                        </div>
+                        <h3>Fire/Medical (119)</h3>
+                        <p>Fire, Medical Emergency, Rescue</p>
+                        <button class="btn btn-outline" style="width: 100%; margin-top: 10px;">Guide to Report</button>
+                    </div>
+                </div>
+
+                <div id="report-guide" class="glass-panel hidden" style="margin-top: 20px;">
+                    <h3 id="guide-title">How to report to 112</h3>
+                    <ul class="guide-steps">
+                        <li>1. Provide your location first (e.g. University Name, Building).</li>
+                        <li>2. Briefly state the problem (e.g. "Voice phishing", "Fire").</li>
+                        <li>3. If you can't speak Korean, say: "English please" (영어 할 줄 아는 사람 바꿔주세요).</li>
+                    </ul>
+                    <a href="#" class="btn btn-primary" id="call-btn" style="display: block; text-align: center; margin-top: 15px; text-decoration: none;">Call Now</a>
+                </div>
+            </main>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>
